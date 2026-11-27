@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divas Sem Dívidas – Nova Meta</title>
+<link href="https://fonts.googleapis.com/css2?family=Geom:wght@400;500&family=Lexend+Deca:wght@400;600&family=Plus+Jakarta+Sans:wght@500&family=Roboto:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<main>
+  <h1><button class="btn-mais" aria-label="Adicionar">+</button>Nova Meta</h1>
+
+  <div class="bloco">
+    <label for="nome">Nome De Meta</label>
+    <input id="nome" class="campo" placeholder="Digite aqui...">
+  </div>
+
+    <div class="bloco">
+        <span class="rotulo">Categoria:</span>
+        <div class="categorias" id="categorias">
+            <button class="cat" data-c="casa">
+                <img src="imagens-criar-meta/casa.png" class="cinza" alt="">
+                <img src="imagens-criar-meta/casacor.png" class="cor" alt="">
+                Casa
+            </button>
+
+            <button class="cat" data-c="viagem">
+                <img src="imagens-criar-meta/viagens.png" class="cinza" alt="">
+                <img src="imagens-criar-meta/viagenscor.png" class="cor" alt="">
+                Viagem
+            </button>
+
+            <button class="cat" data-c="reserva">
+                <img src="imagens-criar-meta/reserva.png" class="cinza" alt="">
+                <img src="imagens-criar-meta/reservacor.png" class="cor" alt="">
+                Reserva
+            </button>
+
+            <button class="cat" data-c="transporte">
+                <img src="imagens-criar-meta/transporte.png" class="cinza" alt="">
+                <img src="imagens-criar-meta/transportecor.png" class="cor" alt="">
+                Transporte
+            </button>
+
+            <button class="cat" data-c="estudos">
+                <img src="imagens-criar-meta/estudos.png" class="cinza" alt="">
+                <img src="imagens-criar-meta/estudoscor.png" class="cor" alt="">
+                Estudos
+            </button>
+
+            <button class="cat" data-c="outro" id="btn-outro">
+                <img src="imagens-criar-meta/outros.png" class="cinza" alt="">
+                <img src="imagens-criar-meta/outroscor.png" class="cor" alt="">
+                Outro
+            </button>
+        </div>
+    </div>
+
+  <div class="grade">
+    <div><label>Valor Objetivo (R$)</label><input class="campo" placeholder="Digite aqui..."></div>
+    <div><label>Armazenado (R$)</label><input class="campo" placeholder="Digite aqui..."></div>
+    <div><label>Data Limite</label><input class="campo" placeholder="Digite aqui..."></div>
+    <div><label>Aporte Mensal&nbsp; Sugerido (R$)</label><input class="campo" placeholder="Digite aqui..."></div>
+  </div>
+</main>
+</body>
+</html>
