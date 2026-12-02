@@ -1,9 +1,3 @@
-/* ==========================================================
-   Gráficos da Tela Inicial (Chart.js)
-   Os valores abaixo são fictícios, só para demonstração.
-   Para usar dados reais, troque os arrays "data".
-   ========================================================== */
-
 const COR = {
   rosa: "#ff1986",
   roxo: "#873cff",
@@ -18,7 +12,7 @@ Chart.defaults.font.family = '"Lexend", system-ui, sans-serif';
 Chart.defaults.font.size = 10;
 Chart.defaults.animation = reduzirMovimento ? false : { duration: 1400, easing: "easeOutQuart" };
 
-/* ---------- Gráfico de barras: Orçamento x Realizado ---------- */
+/*Grafico de barras*/
 new Chart(document.getElementById("graficoBarras"), {
   type: "bar",
   data: {
@@ -72,7 +66,7 @@ new Chart(document.getElementById("graficoBarras"), {
   },
 });
 
-/* ---------- Gráfico de pizza: Resumo de Gastos ---------- */
+/*Grafico de pizza */
 const gastos = [
   { nome: "Outros", valor: 15, cor: COR.azul },
   { nome: "Alimentação", valor: 28, cor: COR.amarelo },
@@ -99,7 +93,7 @@ new Chart(document.getElementById("graficoPizza"), {
     maintainAspectRatio: false,
     animation: reduzirMovimento ? false : { animateRotate: true, animateScale: true, duration: 1600 },
     plugins: {
-      legend: { display: false }, // a legenda é montada em HTML, logo abaixo
+      legend: { display: false },
       datalabels: {
         color: (ctx) => (ctx.dataIndex === 1 ? "#161622" : "#fff"),
         font: { weight: "600", size: 12 },
