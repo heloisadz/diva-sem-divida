@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Tela Inicial</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geom:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../css/tela-inicial.css">
+</head>
+
+<body>
+  <aside class="menu" aria-label="Menu principal">
+
+        <a href="tela-inicial.html" class="menu__logo">
+            <img src="../images/img menu/logo-menu.png" alt="Logo Divas Sem Dívidas">
+            <span>Divas Sem<br>Dívidas</span>
+        </a>
+
+    <nav aria-label="Navegação principal">
+      <ul class="menu__lista">
+        <li>
+            <a href="tela-inicial.html" class="menu__item ativo" aria-current="page">
+                <img src="../images/img menu/home.png" alt="">
+                Tela Inicial
+            </a>
+        </li>
+
+        <li>
+            <a href="relatorios.html" class="menu__item">
+                <img src="../images/img menu/relatorio.png" alt="">
+                Relatórios
+            </a>
+        </li>
+
+        <li>
+            <a href="minhas-previsoes.html" class="menu__item">
+                <img src="../images/img menu/previsao.png" alt="">
+                Minhas Previsões
+            </a>
+        </li>
+
+        <li>
+            <a href="conexoes-bancarias.html" class="menu__item">
+                <img src="../images/img menu/conexoesbanco.png" alt="">
+                Conexões Bancárias
+            </a>
+        </li>
+
+        <li>
+            <a href="minhas-metas.html" class="menu__item">
+                <img src="../images/img menu/metas.png" alt="">
+                Minhas Metas
+            </a>
+        </li>
+
+        <li>
+            <a href="investimentos.html" class="menu__item">
+                <img src="../images/img menu/investimentos.png" alt="">
+                Investimentos
+            </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+    <div class="pagina">
+        <main class="conteudo">
+            <header class="topo">
+                <h1 class="topo__titulo">
+                    <img src="../images/img tela inicial/logo-porquinho.png" alt="icone porquinho">
+                    Olá, Usuário!
+                </h1>
+
+                <div class="topo__acoes">
+                    <a href="cadastro.html" class="btn-perfil">
+                        <img src="../images/img tela inicial/perfil.png" alt="icone perfil">
+                        Meu perfil
+                    </a>
+                </div>
+            </header>
+
+            <section class="resumo" aria-label="Resumo financeiro">
+
+                <article class="resumo__bloco">
+                    <h2>Receitas</h2>
+                    <div class="resumo__card">
+                        <span class="resumo__rotulo">Receitas totais</span>
+                        <strong class="resumo__valor cor-verde">
+                            R$ 1000,00
+                        </strong>
+                        <div class="barra">
+                            <span class="barra-valor bg-verde" style="--p: 60%"></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resumo__bloco">
+                    <h2>Despesas</h2>
+                    <div class="resumo__card">
+                        <span class="resumo__rotulo">Valor total</span>
+                        <strong class="resumo__valor cor-rosa">
+                            R$ 1000,00
+                        </strong>
+                        <div class="barra">
+                            <span class="barra-valor bg-rosa" style="--p: 45%"></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resumo__bloco">
+                    <h2>Saldo</h2>
+                    <div class="resumo__card">
+                        <span class="resumo__rotulo">Saldo disponível</span>
+                        <strong class="resumo__valor cor-azul">
+                            R$ 1000,00
+                        </strong>
+                        <div class="barra">
+                            <span class="barra-valor bg-azul" style="--p: 55%"></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resumo__bloco">
+                    <h2>Investimento</h2>
+                    <div class="resumo__card">
+                        <span class="resumo__rotulo">Capital investido</span>
+                        <strong class="resumo__valor cor-roxo">
+                            R$ 1000,00
+                        </strong>
+                        <div class="barra">
+                            <span class="barra-valor bg-roxo" style="--p: 50%"></span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="graficos">
+                <article class="grafico">
+                    <header class="secao__cabecalho">
+                        <h2>Previsões: Orçamento x Realizado</h2>
+                        <a href="previsoes.html" class="link-acao">
+                            <img src="../images/img tela inicial/icone-seta.png" alt="Icone de seta que leva para a tela de previsoes">
+                            Mais detalhes
+                        </a>
+                    </header>
+
+                    <div class="grafico__card">
+                        <div class="grafico__moldura-barras">
+                            <div class="grafico__area grafico__area--barras">
+                                <canvas
+                                    id="graficoBarras"
+                                    role="img"
+                                    aria-label="Gráfico de barras comparando orçamento e realizado por categoria"
+                                ></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="grafico">
+                    <header class="secao__cabecalho">
+                        <h2>Resumo de Gastos</h2>
+                        <a href="relatorios.html" class="link-acao">
+                            <img src="../images/img tela inicial/icone-seta.png" alt="icone seta que leva para a tela relatorios">
+                            Mais detalhes
+                        </a>
+                    </header>
+
+                    <div class="grafico__card grafico__card--pizza">
+                        <div class="grafico__area grafico__area--pizza">
+                            <canvas
+                                id="graficoPizza"
+                                role="img"
+                                aria-label="Gráfico de pizza com a divisão dos gastos por categoria"
+                            ></canvas>
+                        </div>
+                        <ul class="legenda" id="legendaPizza"></ul>
+                    </div>
+                </article>
+            </section>
+
+            <section class="metas">
+                <header class="secao__cabecalho">
+                    <h2>Resumo das Metas</h2>
+                    <div class="secao__links">
+                        <a href="minhas-metas.html" class="link-acao">
+                            <img src="../images/img tela inicial/icone-seta.png" alt="">
+                            Ver todas as Metas
+                        </a>
+                        <a href="criar-meta.html" class="link-acao">
+                            <img src="../images/img tela inicial/icone-adicionar.png" alt="Icone que vai para a pagina de adicionar meta">
+                            Adicionar Metas
+                        </a>
+                    </div>
+                </header>
+
+                <div class="metas__moldura">
+                    <article class="meta meta--roxo">
+                        <div class="meta__topo">
+                            <img
+                                class="meta__icone"
+                                src="../images/img tela inicial/viagens.png"
+                                alt="icone viagens"
+                            >
+                            <div class="meta__info">
+                                <h3>Viagem dos Sonhos</h3>
+                                <p>R$ 3.250,00 de R$ 5.000,00</p>
+                            </div>
+                        </div>
+
+                        <div class="barra barra--meta">
+                            <span class="barra-valor bg-roxo" style="--p: 65%"></span>
+                        </div>
+
+                        <span class="meta__percentual cor-roxo">65%</span>
+                    </article>
+
+                    <article class="meta meta--rosa">
+                        <div class="meta__topo">
+                            <img
+                                class="meta__icone"
+                                src="../images/img tela inicial/moradia.png" alt=""
+                            >
+                            <div class="meta__info">
+                                <h3>Entrada Casa Própria</h3>
+                                <p>R$ 15.000,00 de R$ 30.000,00</p>
+                            </div>
+                        </div>
+
+                        <div class="barra barra--meta">
+                            <span class="barra-valor bg-rosa" style="--p: 50%"></span>
+                        </div>
+
+                        <span class="meta__percentual cor-rosa">50%</span>
+                    </article>
+
+                    <article class="meta meta--azul">
+                        <div class="meta__topo">
+                            <img
+                                class="meta__icone"
+                                src="../images/img tela inicial/veiculo.png" alt=""
+                            >
+                            <div class="meta__info">
+                                <h3>Novo Carro</h3>
+                                <p>R$ 8.200,00 de R$ 25.000,00</p>
+                            </div>
+                        </div>
+
+                        <div class="barra barra--meta">
+                            <span class="barra-valor bg-azul" style="--p: 33%"></span>
+                        </div>
+
+                        <span class="meta__percentual cor-azul">33%</span>
+                    </article>
+
+                    <article class="meta meta--amarelo">
+                        <div class="meta__topo">
+                            <img
+                                class="meta__icone"
+                                src="../images/img tela inicial/reserva.png" alt=""
+                            >
+                            <div class="meta__info">
+                                <h3>Reserva de Emergência</h3>
+                                <p>R$ 1.500,00 de R$ 6.000,00</p>
+                            </div>
+                        </div>
+
+                        <div class="barra barra--meta">
+                            <span class="barra-valor bg-amarelo" style="--p: 25%"></span>
+                        </div>
+
+                        <span class="meta__percentual cor-amarelo">25%</span>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="rodape">
+
+            <p>
+                © Divas Sem Dívidas. Todos os direitos reservados
+            </p>
+
+            <nav class="rodape__links" aria-label="Links do rodape">
+                <a href="politica-privacidade.html">
+                    Política de Privacidade
+                </a>
+
+                <a href="suporte.html">
+                    Suporte
+                </a>
+            </nav>
+
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+
+    <script src="../scripts/tela-inicial.js"></script>
+
+</body>
+</html>
