@@ -28,10 +28,10 @@ button {
 }
 
 .pagina {
-    width: min(100% - 40px, 1280px);
+    width: auto;
     min-height: 90vh;
-    margin: 30px auto;
-    padding: 48px 42px;
+    margin: 0 0 0 var(--menu-largura, 250px);
+    padding: 38px max(40px, calc((100% - var(--menu-largura, 250px) - 1120px) / 2 + 40px)) 56px;
     background: #ffffff;
 }
 
@@ -422,8 +422,8 @@ button {
 /*Responsividade do site*/
 @media (max-width: 760px) {
     .pagina {
-        width: 100%;
-        margin: 0;
+        width: auto;
+        margin: 0 0 0 var(--menu-largura, 250px);
         padding: 28px 20px;
     }
 
@@ -464,7 +464,8 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    width: 100%;
+    width: auto;
+    margin-left: var(--menu-largura, 250px);
     min-height: 70px;
     margin-top: 55px;
     padding: 18px 28px;
