@@ -1,0 +1,514 @@
+:root {
+    --rosa: #ed1683;
+    --rosa-claro: #fce4f0;
+    --azul-escuro: #20213f;
+    --cinza: #999999;
+    --borda: #cccccc;
+    --texto: #111111;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f5f5;
+    color: var(--texto);
+    font-family: "Lexend Deca", sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.pagina {
+    width: min(100% - 40px, 1280px);
+    min-height: 90vh;
+    margin: 30px auto;
+    padding: 48px 42px;
+    background: #ffffff;
+}
+
+/* CABEÇALHO */
+.cabecalho h1 {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 0 0 62px;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 500;
+}
+
+.icone-mais {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--rosa);
+    color: #ffffff;
+}
+
+.bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.bloco label,
+.rotulo {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.campo {
+    width: 100%;
+    min-height: 54px;
+    padding: 13px 18px;
+    border: 1px solid #d2d2d2;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 3px 3px #00000020;
+    outline: none;
+    font-size: 15px;
+}
+
+.campo:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px #ed168320;
+}
+
+.campo-largo {
+    min-height: 68px;
+}
+
+.nome-meta {
+    margin-bottom: 90px;
+}
+
+.bloco-categorias {
+    gap: 22px;
+    margin-bottom: 60px;
+}
+
+.rotulo {
+    margin: 0;
+}
+
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.categoria {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-width: 175px;
+    min-height: 64px;
+    padding: 10px 22px;
+    border: 1px solid #bdbdbd;
+    border-radius: 28px;
+    background: #ffffff;
+    color: #858585;
+    font-size: 17px;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.categoria img {
+    width: 29px;
+    height: 29px;
+    object-fit: contain;
+}
+
+.categoria .icone-cor {
+    display: none;
+}
+
+.categoria {
+    /*Botoes cinzas sem o usuario ter clicado ainda*/
+    --cor-categoria: #cccccc;
+    border-color: #bdbdbd;
+    background: #ffffff;
+    color: #858585;
+}
+
+.categoria.selecionada {
+    /*Muda a cor para a categoria selecionada */
+    border-color: var(--cor-categoria);
+    background: var(--cor-categoria);
+    color: #444444;
+}
+
+.categoria.selecionada .icone-cinza {
+    display: none;
+}
+
+.categoria.selecionada .icone-cor {
+    display: block;
+}
+
+.link-categorias {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #777777;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.area-ocultas {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 4px;
+}
+
+.area-ocultas[hidden],
+.bloco-personalizadas[hidden],
+.fundo-modal[hidden] {
+    display: none;
+}
+
+.bloco-personalizadas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bloco-personalizadas h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.lista-personalizadas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.linha-personalizada {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.linha-personalizada .categoria {
+    flex: 0 1 auto;
+    /* Categorias criadas tambem repetem o mesmo padrao de inicar cinza*/
+    border-color: #bdbdbd;
+    background: #ffffff;
+    color: #858585;
+}
+
+.linha-personalizada .categoria span {
+    color: inherit;
+    font-weight: 400;
+}
+
+.linha-personalizada .categoria.selecionada {
+    border-color: var(--cor-categoria);
+    background: var(--cor-categoria);
+    color: #444444;
+}
+
+
+/* Cores das categorias principais do site, so aparece quando selecionar-las */
+.categoria[data-categoria="Casa"]       { --cor-categoria: #FF98C6; }
+.categoria[data-categoria="Viagem"]     { --cor-categoria: #D6BCF7; }
+.categoria[data-categoria="Reserva"]    { --cor-categoria: #F5DCA8; }
+.categoria[data-categoria="Transporte"] { --cor-categoria: #BBC7FF; }
+.categoria[data-categoria="Estudos"]    { --cor-categoria: #3AA1AD; }
+.categoria[data-categoria="Outro"]      { --cor-categoria: #8AFF96; }
+
+/* Para quando excluir categorias ocultas*/
+.acoes-categorias-ocultas {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: -8px;
+}
+
+.btn-modo-exclusao {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: #777777;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.btn-modo-exclusao img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.area-ocultas.modo-exclusao .btn-modo-exclusao {
+    color: #c2185b;
+}
+
+/* Botão de apagar individual para quando clicar em apagar categoria */
+.btn-apagar-categoria {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    color: #777777;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.btn-apagar-categoria {
+    display: none;
+}
+
+.area-ocultas.modo-exclusao .btn-apagar-categoria {
+    display: inline-flex;
+}
+
+.btn-apagar-categoria img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.aviso-exclusao {
+    margin: 0;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* Campos que adiciona os valores*/
+.grade-valores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 12%;
+    padding: 0 6%;
+}
+
+.grade-valores .bloco {
+    gap: 18px;
+}
+
+.acoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 48px;
+}
+
+.btn-salvar,
+.btn-criar-categoria {
+    padding: 14px 30px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--rosa);
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.btn-salvar:hover,
+.btn-criar-categoria:hover {
+    background: #cf0e70;
+}
+
+/* Pop-up nova categoria */
+.fundo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #00000080;
+}
+
+.modal {
+    position: relative;
+    width: min(100%, 430px);
+    padding: 34px 28px 28px;
+    border-radius: 25px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px #00000030;
+}
+
+.modal h2 {
+    margin: 0 0 28px;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.modal label,
+.modal h3 {
+    display: block;
+    margin: 18px 0 12px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: 0;
+    background: transparent;
+    color: #777777;
+    font-size: 30px;
+}
+
+.seletor-icones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 18px auto 12px;
+}
+
+.icone-opcao {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: var(--cor-icone, #FFC098);
+    transition: transform .2s, border-color .2s;
+}
+
+.icone-opcao img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.icone-opcao.selecionado {
+    border-color: var(--rosa);
+    transform: scale(1.08);
+}
+
+.mensagem-modal {
+    min-height: 18px;
+    margin: 8px 0;
+    color: #c2185b;
+    font-size: 13px;
+}
+
+.btn-criar-categoria {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/*Responsividade do site*/
+@media (max-width: 760px) {
+    .pagina {
+        width: 100%;
+        margin: 0;
+        padding: 28px 20px;
+    }
+
+    .cabecalho h1 {
+        margin-bottom: 42px;
+    }
+
+    .nome-meta {
+        margin-bottom: 55px;
+    }
+
+    .bloco-categorias {
+        margin-bottom: 45px;
+    }
+
+    .categoria {
+        min-width: 145px;
+        min-height: 54px;
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .grade-valores {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 0;
+    }
+
+    .linha-personalizada {
+        align-items: flex-start;
+    }
+}
+
+
+/* Rodape */
+.rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 70px;
+    margin-top: 55px;
+    padding: 18px 28px;
+    background: #f2f0ff;
+    color: #858585;
+    font-size: 13px;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+.links-rodape {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.links-rodape span {
+    color: #858585;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .rodape {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .links-rodape {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
+
+
+/* Cores das bolinhas dos icones do pop-up*/
+.icone-opcao[data-cor="#FFC098"] { background: #FFC098; }
+.icone-opcao[data-cor="#72FF6A"] { background: #72FF6A; }
+.icone-opcao[data-cor="#FF93DD"] { background: #FF93DD; }
+.icone-opcao[data-cor="#FF8585"] { background: #FF8585; }
+.icone-opcao[data-cor="#AF83FF"] { background: #AF83FF; }
+.icone-opcao[data-cor="#FFE34E"] { background: #FFE34E; }
+.icone-opcao[data-cor="#50BBFF"] { background: #50BBFF; }
+.icone-opcao[data-cor="#CF8165"] { background: #CF8165; }

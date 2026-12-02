@@ -1,68 +1,231 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Divas Sem Dívidas – Nova Meta</title>
-<link href="https://fonts.googleapis.com/css2?family=Geom:wght@400;500&family=Lexend+Deca:wght@400;600&family=Plus+Jakarta+Sans:wght@500&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divas Sem Dívidas - Nova Meta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/criar-meta.css">
+    <script src="../scripts/criar-meta.js" defer></script>
 </head>
 <body>
 
-<main>
-  <h1><button class="btn-mais" aria-label="Adicionar">+</button>Nova Meta</h1>
+    <main class="pagina">
+        <header class="cabecalho">
+            <h1>
+                <span class="icone-mais" aria-hidden="true">+</span>
+                Nova Meta
+            </h1>
+        </header>
 
-  <div class="bloco">
-    <label for="nome">Nome De Meta</label>
-    <input id="nome" class="campo" placeholder="Digite aqui...">
-  </div>
+        <form id="form-meta">
+            <section class="bloco nome-meta">
+                <label for="nome-meta">Nome De Meta</label>
+                <input
+                    type="text"
+                    id="nome-meta"
+                    class="campo campo-largo"
+                    placeholder="Digite aqui..."
+                    required
+                >
+            </section>
 
-    <div class="bloco">
-        <span class="rotulo">Categoria:</span>
-        <div class="categorias" id="categorias">
-            <button class="cat" data-c="casa">
-                <img src="imagens-criar-meta/casa.png" class="cinza" alt="">
-                <img src="imagens-criar-meta/casacor.png" class="cor" alt="">
-                Casa
+            <!--Categorias principais do site-->
+            <section class="bloco bloco-categorias">
+                <h2 class="rotulo">Categoria:</h2>
+                <div class="categorias" id="categorias-principais">
+
+                    <button type="button" class="categoria" data-categoria="Casa" data-cor="#FF98C6" aria-pressed="false">
+                        <img src="../images/img/casa.png" class="icone-cinza" alt="">
+                        <img src="../images/img/casacor.png" class="icone-cor" alt="">
+                        <span>Casa</span>
+                    </button>
+
+                    <button type="button" class="categoria" data-categoria="Viagem" data-cor="#D6BCF7" aria-pressed="false">
+                        <img src="../images/img/viagens.png" class="icone-cinza" alt="">
+                        <img src="../images/img/viagenscor.png" class="icone-cor" alt="">
+                        <span>Viagem</span>
+                    </button>
+
+                    <button type="button" class="categoria" data-categoria="Reserva" data-cor="#F5DCA8" aria-pressed="false">
+                        <img src="../images/img/reserva.png" class="icone-cinza" alt="">
+                        <img src="../images/img/reservacor.png" class="icone-cor" alt="">
+                        <span>Reserva</span>
+                    </button>
+
+                    <button type="button" class="categoria" data-categoria="Transporte" data-cor="#BBC7FF" aria-pressed="false">
+                        <img src="../images/img/transporte.png" class="icone-cinza" alt="">
+                        <img src="../images/img/transportecor.png" class="icone-cor" alt="">
+                        <span>Transporte</span>
+                    </button>
+
+                    <button type="button" class="categoria" data-categoria="Estudos" data-cor="#3AA1AD" aria-pressed="false">
+                        <img src="../images/img/estudos.png" class="icone-cinza" alt="">
+                        <img src="../images/img/estudoscor.png" class="icone-cor" alt="">
+                        <span>Estudos</span>
+                    </button>
+
+                    <button type="button" class="categoria" id="btn-outro" data-categoria="Outro" data-cor="#8AFF96" aria-pressed="false">
+                        <img src="../images/img/outros.png" class="icone-cinza" alt="">
+                        <img src="../images/img/outroscor.png" class="icone-cor" alt="">
+                        <span>Outro</span>
+                    </button>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="link-categorias"
+                    id="btn-ocultas"
+                    aria-expanded="false"
+                    aria-controls="area-categorias-ocultas"
+                >
+                    *Visualizar categorias ocultas
+                </button>
+
+                <div class="area-ocultas" id="area-categorias-ocultas" hidden>
+
+                    <div class="bloco-personalizadas" id="bloco-personalizadas" hidden>
+                        <div class="acoes-categorias-ocultas">
+                            <button type="button" class="btn-modo-exclusao" id="btn-modo-exclusao"
+                                aria-pressed="false">
+                                <img src="../images/img/lixeira.png" alt="">
+                                <span>Apagar Categoria</span>
+                            </button>
+                        </div>
+
+                        <h3>Minhas categorias</h3>
+                        <div class="lista-personalizadas" id="lista-personalizadas">
+                            <!--Criadas pelo js-->
+                        </div>
+
+                        <p class="aviso-exclusao">
+                            Você só pode apagar as categorias que criou.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grade-valores">
+                <div class="bloco">
+                    <label for="valor-objetivo">Valor Objetivo (R$)</label>
+                    <input type="number" id="valor-objetivo" class="campo" placeholder="Digite aqui..." min="0" step="0.01">
+                </div>
+
+                <div class="bloco">
+                    <label for="valor-armazenado">Armazenado (R$)</label>
+                    <input type="number" id="valor-armazenado" class="campo" placeholder="Digite aqui..." min="0" step="0.01">
+                </div>
+
+                <div class="bloco">
+                    <label for="data-limite">Data Limite</label>
+                    <input type="date" id="data-limite" class="campo">
+                </div>
+
+                <div class="bloco">
+                    <label for="aporte-mensal">Aporte Mensal Sugerido (R$)</label>
+                    <input type="number" id="aporte-mensal" class="campo" placeholder="Digite aqui..." min="0" step="0.01">
+                </div>
+            </section>
+
+            <div class="acoes-formulario">
+                <button type="submit" class="btn-salvar">Criar Meta</button>
+            </div>
+        </form>
+    </main>
+
+    <!--Pop-up de criar nova categoria-->
+    <div class="fundo-modal" id="fundo-modal" hidden>
+        <section
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-modal"
+        >
+            <button type="button" class="fechar-modal" id="fechar-modal" aria-label="Fechar">×</button>
+
+            <h2 id="titulo-modal">Nova Categoria</h2>
+
+            <label for="nome-categoria">Nome da Categoria</label>
+            <input
+                type="text"
+                id="nome-categoria"
+                class="campo"
+                placeholder="Digite aqui..."
+                maxlength="30"
+            >
+
+            <h3>Escolher ícone</h3>
+
+            <div class="seletor-icones" id="seletor-icones">
+
+                <button type="button" class="icone-opcao selecionado"
+                    data-imagem="../images/img/petcor.png" data-cinza="../images/img/pet.png" data-cor="#FFC098"
+                    aria-label="Pet" aria-pressed="true">
+                    <img src="../images/img/petcor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/naturezacor.png" data-cinza="../images/img/natureza.png" data-cor="#72FF6A"
+                    aria-label="Natureza" aria-pressed="false">
+                    <img src="../images/img/naturezacor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/vestuariocor.png" data-cinza="../images/img/vestuario.png" data-cor="#FF93DD"
+                    aria-label="Vestuario" aria-pressed="false">
+                    <img src="../images/img/vestuariocor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/musicacor.png" data-cinza="../images/img/musica.png" data-cor="#FF8585"
+                    aria-label="Musica" aria-pressed="false">
+                    <img src="../images/img/musicacor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/tecnologiacor.png" data-cinza="../images/img/tecnologia.png" data-cor="#AF83FF"
+                    aria-label="Tecnologia" aria-pressed="false">
+                    <img src="../images/img/tecnologiacor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/familiacor.png" data-cinza="../images/img/familia.png" data-cor="#FFE34E"
+                    aria-label="Familia" aria-pressed="false">
+                    <img src="../images/img/familiacor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/jogoscor.png" data-cinza="../images/img/jogos.png" data-cor="#50BBFF"
+                    aria-label="Jogos" aria-pressed="false">
+                    <img src="../images/img/jogoscor.png" alt="">
+                </button>
+
+                <button type="button" class="icone-opcao"
+                    data-imagem="../images/img/empregocor.png" data-cinza="../images/img/emprego.png" data-cor="#CF8165"
+                    aria-label="Emprego" aria-pressed="false">
+                    <img src="../images/img/empregocor.png" alt="">
+                </button>
+
+            </div>
+
+            <p class="mensagem-modal" id="mensagem-modal" role="alert"></p>
+
+            <button type="button" class="btn-criar-categoria" id="btn-criar-categoria">
+                Criar Categoria
             </button>
-
-            <button class="cat" data-c="viagem">
-                <img src="imagens-criar-meta/viagens.png" class="cinza" alt="">
-                <img src="imagens-criar-meta/viagenscor.png" class="cor" alt="">
-                Viagem
-            </button>
-
-            <button class="cat" data-c="reserva">
-                <img src="imagens-criar-meta/reserva.png" class="cinza" alt="">
-                <img src="imagens-criar-meta/reservacor.png" class="cor" alt="">
-                Reserva
-            </button>
-
-            <button class="cat" data-c="transporte">
-                <img src="imagens-criar-meta/transporte.png" class="cinza" alt="">
-                <img src="imagens-criar-meta/transportecor.png" class="cor" alt="">
-                Transporte
-            </button>
-
-            <button class="cat" data-c="estudos">
-                <img src="imagens-criar-meta/estudos.png" class="cinza" alt="">
-                <img src="imagens-criar-meta/estudoscor.png" class="cor" alt="">
-                Estudos
-            </button>
-
-            <button class="cat" data-c="outro" id="btn-outro">
-                <img src="imagens-criar-meta/outros.png" class="cinza" alt="">
-                <img src="imagens-criar-meta/outroscor.png" class="cor" alt="">
-                Outro
-            </button>
-        </div>
+        </section>
     </div>
 
-  <div class="grade">
-    <div><label>Valor Objetivo (R$)</label><input class="campo" placeholder="Digite aqui..."></div>
-    <div><label>Armazenado (R$)</label><input class="campo" placeholder="Digite aqui..."></div>
-    <div><label>Data Limite</label><input class="campo" placeholder="Digite aqui..."></div>
-    <div><label>Aporte Mensal&nbsp; Sugerido (R$)</label><input class="campo" placeholder="Digite aqui..."></div>
-  </div>
-</main>
+    <footer class="rodape">
+        <p class="copyright">© Divas Sem Dívidas. Todos os direitos reservados</p>
+
+        <div class="links-rodape">
+            <span>Política e Privacidade</span>
+            <span>Suporte</span>
+        </div>
+    </footer>
+
 </body>
 </html>
