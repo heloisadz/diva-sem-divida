@@ -173,7 +173,7 @@ img{
 
 
 /*seção BANCOS tela de apresentação*/
-.bancos{ text-align: center; padding: 30px 20px; background: #030310; }
+.bancos{ text-align: center; padding: 30px 20px; background: #050518; }
 .bancos p{ font-size: 15px; color: var(--texto-suave); margin-bottom: 16px; }
 .bancos-logos{
   display: flex;
@@ -192,4 +192,24 @@ img{
   .destaque-titulo{ font-size: 26px; }
   .entenda-imagem{ width: 100%; }
   .numeros{ justify-content: center; }
+}
+
+
+/* Rodape */
+.rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 70px;
+    margin-top: 55px;
+    padding: 18px 28px;
+    background: #030310;
+    color: #858585;
+    font-size: 13px;
+}
+
+.rodape p {
+    margin: 0;
 }
