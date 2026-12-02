@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crie sua Conta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/cadastro.css">
+  <script src="../scripts/cadastro.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Crie sua Conta</h1>
+
+    <button type="button" class="google" id="google">Entrar com conta Google</button>
+
+    <div class="divisor">ou</div>
+
+    <form id="form" novalidate>
+      <div class="colunas">
+        <div class="coluna">
+          <label for="nome">Nome <span>*</span></label>
+          <div class="campo">
+            <input type="text" id="nome" placeholder="Adicionar Nome" autocomplete="name" required>
+          </div>
+
+          <label for="email">Email <span>*</span></label>
+          <div class="campo">
+            <input type="email" id="email" placeholder="Adicionar Email" autocomplete="email" required>
+          </div>
+
+          <label for="senha">Senha <span>*</span></label>
+          <div class="campo">
+            <input type="password" id="senha" placeholder="Adicionar Senha" autocomplete="new-password" required>
+          </div>
+        </div>
+
+        <div class="coluna">
+          <label for="cpf">CPF <span>*</span></label>
+          <div class="campo">
+            <input type="text" id="cpf" placeholder="Adicionar CPF" inputmode="numeric" maxlength="14" required>
+          </div>
+
+          <label for="nascimento">Data de Nascimento <span>*</span></label>
+          <div class="campo">
+            <input type="text" id="nascimento" placeholder="DD/MM/AAAA" inputmode="numeric" maxlength="10" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="links">
+        <a href="login.html">Já possui uma conta?</a>
+      </div>
+
+      <button type="submit" class="criar" id="criar">Criar conta</button>
+      <p class="erro" id="erro" role="alert"></p>
+    </form>
+  </main>
+</body>
+</html>
