@@ -21,8 +21,8 @@ body {
 
 .card {
   width: 100%;
-  max-width:530px;
-  padding: 3.5rem  2.8rem 2.2rem;
+  max-width: 530px;
+  padding: 3.5rem 2.8rem 2.2rem;
   background: #fff;
   border-radius: 30px;
 }
@@ -49,6 +49,7 @@ h1 {
   box-shadow: 2px 3px 4px var(--sombra);
   cursor: pointer;
 }
+.google:hover { border-color: var(--rosa); }
 
 .divisor {
   display: flex;
@@ -66,7 +67,6 @@ h1 {
   background: var(--borda);
 }
 
-/* duas colunas: Nome/Email/Senha | CPF/Data de Nascimento */
 .colunas {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -132,22 +132,11 @@ label span { color: var(--rosa); }
   border-radius: 999px;
   box-shadow: 0 3px 5px var(--sombra);
   cursor: pointer;
-}
-.criar {
   transition: box-shadow .2s, filter .2s;
 }
-.criar:hover{
+.criar:hover {
   filter: brightness(.95);
   box-shadow: 0 5px 10px rgba(0, 0, 0, .35);
-}
-.criar:disabled { opacity: .6; cursor: wait; }
-
-.erro {
-  min-height: 1rem;
-  margin: .8rem 0 0;
-  text-align: center;
-  font-size: .65rem;
-  color: #c4146e;
 }
 
 button:focus-visible,
@@ -155,8 +144,6 @@ a:focus-visible {
   outline: 3px solid var(--rosa);
   outline-offset: 2px;
 }
-
-.google:hover { border-color: var(--rosa); }
 
 @media (max-width: 640px) {
   .card { padding: 2rem 1.4rem 1.8rem; }
