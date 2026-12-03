@@ -1,9 +1,9 @@
 // parte pra ter um scroll suave ate a seção de recursos quando clica no botao
-const botaoRecursos = document.getElementById("btn-recursos");
-const secaoRecursos = document.getElementById("informacoes");
+const botaoInformacoes = document.getElementById("btn-recursos");
+const secaoInformacoes = document.getElementById("informacoes");
 
-botaoRecursos.addEventListener("click", function (){
-  secaoRecursos.scrollIntoView({ behavior: "smooth" });
+botaoInformacoes.addEventListener("click", function (){
+  secaoInformacoes.scrollIntoView({ behavior: "smooth" });
 });
 
 // contador dos números
@@ -27,13 +27,13 @@ function animarContador(elemento){
 
 // pra começar a contagem quando a secao aparecer na tela
 const secaoNumeros = document.querySelector(".numeros");
-let jaAnimou = false;
+let execucaoAnimacao = false;
 
 window.addEventListener("scroll", function (){
   const posicao = secaoNumeros.getBoundingClientRect().top;
 
-  if (posicao < window.innerHeight && !jaAnimou){
-    jaAnimou = true;
+  if (posicao < window.innerHeight && !execucaoAnimacao){
+    execucaoAnimacao = true;
     contadores.forEach(animarContador);
   }
 });
