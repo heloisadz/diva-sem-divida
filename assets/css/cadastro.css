@@ -133,7 +133,13 @@ label span { color: var(--rosa); }
   box-shadow: 0 3px 5px var(--sombra);
   cursor: pointer;
 }
-.criar:hover { filter: brightness(1.08); }
+.criar {
+  transition: box-shadow .2s, filter .2s;
+}
+.criar:hover{
+  filter: brightness(.95);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .35);
+}
 .criar:disabled { opacity: .6; cursor: wait; }
 
 .erro {

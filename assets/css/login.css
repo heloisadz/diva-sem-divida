@@ -48,6 +48,12 @@ h1 {
   box-shadow: 2px 3px 4px var(--sombra);
   cursor: pointer;
 }
+.google {
+  transition: border-color .2s;
+}
+.google:hover {
+  border-color: var(--rosa);
+}
 
 .divisor {
   display: flex;
@@ -79,7 +85,9 @@ label span { color: var(--rosa); }
   border: 2px solid var(--borda);
   border-radius: 14px;
   box-shadow: 2px 3px 4px var(--sombra);
+ transition: border-color .2s;
 }
+.campo:hover,
 .campo:focus-within {
   border-color: var(--rosa);
 }
@@ -123,7 +131,13 @@ label span { color: var(--rosa); }
   box-shadow: 0 3px 5px var(--sombra);
   cursor: pointer;
 }
-.acessar:hover { filter: brightness(1.08); }
+.acessar {
+  transition: box-shadow .2s, filter .2s;
+}
+.acessar:hover {
+  filter: brightness(.95);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .35);
+}
 .acessar:disabled { opacity: .6; cursor: wait; }
 
 .erro {
