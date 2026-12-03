@@ -128,9 +128,7 @@ h1, h2, h3, p{
 .menu__logo{
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    padding: 28px 24px;
+    
 
     color: var(--rosa);
     font-size: 1.05rem;
@@ -138,11 +136,12 @@ h1, h2, h3, p{
     line-height: 1.15;
     letter-spacing: 0.03em;
     text-transform: uppercase;
+    justify-content: center;
 }
 
 .menu__logo img{
-    width: 44px;
-    height: 44px;
+    width: 180px;
+    height: 100px;
     object-fit: contain;
 }
 
